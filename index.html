@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI邮件生成器 - 免费在线生成专业邮件 | 溯泠 AI</title>
+<meta name="description" content="免费在线AI邮件生成器，支持商务邮件、求职邮件、感谢邮件、道歉邮件、催办邮件、邀请邮件6大类型。用户自带DeepSeek API key，流式生成邮件主题与正文，一键复制，数据不经服务器，安全私密。">
+<meta name="keywords" content="AI邮件生成器,邮件生成,商务邮件,求职邮件,感谢邮件,道歉邮件,催办邮件,邀请邮件,在线邮件,免费邮件工具,DeepSeek,邮件模板">
+<meta name="author" content="溯泠 AI 工作室">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0d9488">
+
+<!-- Open Graph / 社交分享 -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI邮件生成器 - 免费在线生成专业邮件">
+<meta property="og:description" content="支持商务邮件、求职邮件、感谢邮件、道歉邮件、催办邮件、邀请邮件6大类型。自带DeepSeek API key，流式生成邮件主题与正文，一键复制。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:url" content="https://eeyzs1.github.io/ai-email/">
+<meta property="og:site_name" content="溯泠 AI 工作室">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI邮件生成器 - 免费在线生成专业邮件">
+<meta name="twitter:description" content="支持6大邮件类型，流式生成邮件主题与正文，一键复制。自带API key，数据安全私密。">
+
+<link rel="canonical" href="https://eeyzs1.github.io/ai-email/">
+
+<!-- 站点图标（内联 SVG） -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230d9488'/%3E%3Cstop offset='1' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Ctext x='16' y='22' font-size='16' font-weight='800' fill='white' text-anchor='middle' font-family='sans-serif'%3E%E9%82%AE%3C/text%3E%3C/svg%3E">
+
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  // Tailwind 深色模式基于 class 切换
+  tailwind.config = { darkMode: 'class' };
+  // 尽早应用主题，避免深色模式用户看到浅色闪烁（FOUC）
+  (function () {
+    try {
+      var t = localStorage.getItem('ai_email_theme');
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (t ? (t === 'dark') : prefersDark) {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+  })();
+</script>
+
+<!-- 自定义样式 -->
+<link rel="stylesheet" href="style.css">
+
+<!-- 结构化数据：帮助搜索引擎理解工具 -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "AI邮件生成器",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "description": "免费在线AI邮件生成器，支持商务邮件、求职邮件、感谢邮件、道歉邮件、催办邮件、邀请邮件6大类型。用户自带DeepSeek API key，流式生成邮件主题与正文，一键复制。",
+  "url": "https://eeyzs1.github.io/ai-email/",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "溯泠 AI 工作室"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "这个AI邮件生成器是免费的吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "工具本身完全免费。你需要自备DeepSeek API key，在platform.deepseek.com免费注册获取，新用户有一定免费额度。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "我的API key和邮件内容安全吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "完全安全。API key保存在你浏览器的localStorage中，邮件请求直接从你的浏览器发送到DeepSeek官方API，不经过任何第三方服务器。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "支持哪些类型的邮件？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "支持6种类型：商务邮件、求职邮件、感谢邮件、道歉邮件、催办邮件、邀请邮件。每种类型对应专属的提示词模板。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "生成的邮件包含哪些内容？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "生成的邮件包含邮件主题和正文两部分，主题和正文分别展示并支持单独复制，也可一键复制完整邮件。"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<!-- 无障碍：跳到主内容 -->
+<a href="#tool" class="skip-link">跳到主内容</a>
+
+<!-- ============ 顶部导航 ============ -->
+<header class="site-header sticky top-0 z-30">
+  <div class="container-x">
+    <div class="header-inner">
+      <!-- Logo -->
+      <a href="index.html" class="site-logo" aria-label="溯泠 AI 首页">
+        <span class="logo-mark" aria-hidden="true">溯</span>
+        <span class="logo-text">溯泠 <span class="brand-text">AI</span></span>
+      </a>
+
+      <!-- 桌面导航 -->
+      <nav class="nav-menu" aria-label="主导航">
+        <a href="#tool" class="nav-link">工具</a>
+        <a href="#guide" class="nav-link">使用方法</a>
+        <a href="#faq" class="nav-link">常见问题</a>
+        <a href="https://eeyzs1.github.io/paper-rewriter/" class="nav-link" target="_blank" rel="noopener">论文降重</a>
+        <a href="https://eeyzs1.github.io/ai-nav/" class="nav-link" target="_blank" rel="noopener">AI导航</a>
+        <a href="https://eeyzs1.github.io/ai-copywriter/" class="nav-link" target="_blank" rel="noopener">文案生成器</a>
+        <a href="https://eeyzs1.github.io/ai-resume/" class="nav-link" target="_blank" rel="noopener">简历优化器</a>
+        <a href="https://eeyzs1.github.io/ai-weekly/" class="nav-link nav-link-cta" target="_blank" rel="noopener">周报生成器</a>
+      </nav>
+
+      <div class="header-actions">
+        <!-- 主题切换 -->
+        <button class="theme-toggle" id="themeToggle" aria-label="切换深色/浅色模式" title="切换主题" type="button">
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ Hero 区 ============ -->
+<section class="hero-section">
+  <div class="container-x">
+    <span class="hero-badge">
+      <span class="dot" aria-hidden="true"></span>
+      6大邮件类型 · 流式生成 · 一键复制
+    </span>
+    <h1 class="hero-title">
+      <span class="brand-text">AI邮件生成器</span><br>
+      免费在线生成专业邮件
+    </h1>
+    <p class="hero-subtitle">
+      基于DeepSeek大模型，覆盖商务邮件、求职邮件、感谢邮件、道歉邮件、催办邮件、邀请邮件六大类型。自动生成邮件主题与正文，支持正式、友好、紧急、委婉四种语气。自带API key，数据不经服务器，安全私密。
+    </p>
+    <div class="hero-features">
+      <span class="feature-chip"><span class="dot-green" aria-hidden="true"></span>免费使用</span>
+      <span class="feature-chip"><span class="dot-green" aria-hidden="true"></span>本地保存Key</span>
+      <span class="feature-chip"><span class="dot-green" aria-hidden="true"></span>流式输出</span>
+      <span class="feature-chip"><span class="dot-green" aria-hidden="true"></span>主题正文一键复制</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 工具主体 ============ -->
+<main id="tool" class="container-x py-8 sm:py-10">
+
+  <!-- 配置区 -->
+  <section class="config-card" aria-label="邮件配置">
+    <h2 class="section-heading">
+      <span class="heading-bar" aria-hidden="true"></span>
+      配置生成需求
+    </h2>
+
+    <!-- API Key -->
+    <div class="form-row">
+      <label for="apiKey" class="form-label">
+        DeepSeek API Key
+        <span class="req" aria-hidden="true">*</span>
+      </label>
+      <div class="input-wrap">
+        <input
+          id="apiKey"
+          type="password"
+          autocomplete="off"
+          placeholder="sk-xxxxxxxxxxxxxxxx"
+          class="form-input font-mono"
+          aria-describedby="apiKeyHelp"
+        >
+        <button type="button" id="toggleKey" class="input-suffix-btn" title="显示/隐藏 API Key" aria-label="显示或隐藏 API Key">
+          <span id="toggleKeyIcon">显示</span>
+        </button>
+      </div>
+      <p id="apiKeyHelp" class="form-help">
+        在 <a href="https://platform.deepseek.com" target="_blank" rel="noopener" class="link-brand">platform.deepseek.com</a> 免费注册获取。Key 仅保存在你的浏览器本地，不会上传服务器。
+      </p>
+    </div>
+
+    <!-- 邮件类型 -->
+    <div class="form-row">
+      <label class="form-label">邮件类型 <span class="req" aria-hidden="true">*</span></label>
+      <div class="type-grid" id="typeGroup" role="radiogroup" aria-label="选择邮件类型">
+        <button type="button" data-type="business" class="type-card active" role="radio" aria-checked="true">
+          <span class="type-icon" aria-hidden="true">💼</span>
+          <span class="type-name">商务邮件</span>
+          <span class="type-desc">合作洽谈</span>
+        </button>
+        <button type="button" data-type="job" class="type-card" role="radio" aria-checked="false">
+          <span class="type-icon" aria-hidden="true">📝</span>
+          <span class="type-name">求职邮件</span>
+          <span class="type-desc">附简历求职信</span>
+        </button>
+        <button type="button" data-type="thanks" class="type-card" role="radio" aria-checked="false">
+          <span class="type-icon" aria-hidden="true">🙏</span>
+          <span class="type-name">感谢邮件</span>
+          <span class="type-desc">面试/合作致谢</span>
+        </button>
+        <button type="button" data-type="apology" class="type-card" role="radio" aria-checked="false">
+          <span class="type-icon" aria-hidden="true">⚠️</span>
+          <span class="type-name">道歉邮件</span>
+          <span class="type-desc">延期/失误致歉</span>
+        </button>
+        <button type="button" data-type="followup" class="type-card" role="radio" aria-checked="false">
+          <span class="type-icon" aria-hidden="true">⏰</span>
+          <span class="type-name">催办邮件</span>
+          <span class="type-desc">礼貌催促进度</span>
+        </button>
+        <button type="button" data-type="invite" class="type-card" role="radio" aria-checked="false">
+          <span class="type-icon" aria-hidden="true">📅</span>
+          <span class="type-name">邀请邮件</span>
+          <span class="type-desc">活动/会议邀请</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 收件人 + 语气风格 -->
+    <div class="grid-2">
+      <div class="form-row">
+        <label for="recipient" class="form-label">收件人 <span class="req" aria-hidden="true">*</span></label>
+        <input id="recipient" type="text" placeholder="例如：张总 / HR / 客户王经理" class="form-input" autocomplete="off">
+        <p class="form-help">填写收件人称谓或身份，生成邮件会据此称呼对方</p>
+      </div>
+      <div class="form-row">
+        <label for="tone" class="form-label">语气风格</label>
+        <select id="tone" class="form-input form-select">
+          <option value="formal">正式</option>
+          <option value="friendly">友好</option>
+          <option value="urgent">紧急（Urgent）</option>
+          <option value="tactful">委婉</option>
+        </select>
+        <p class="form-help">不同场景选择合适的语气，让沟通更得体</p>
+      </div>
+    </div>
+
+    <!-- 邮件主题（可选，留空则自动生成） -->
+    <div class="form-row">
+      <label for="subject" class="form-label">邮件主题 <span class="text-muted" style="font-weight:400;font-size:0.8125rem;">（可选，留空自动生成）</span></label>
+      <input id="subject" type="text" placeholder="例如：关于第三季度合作方案的沟通" class="form-input" autocomplete="off">
+    </div>
+
+    <!-- 核心内容 -->
+    <div class="form-row">
+      <label for="content" class="form-label">核心内容 <span class="req" aria-hidden="true">*</span></label>
+      <textarea
+        id="content"
+        rows="4"
+        placeholder="说明这封邮件要表达什么、关键信息、背景、诉求等。例如：希望与对方洽谈Q3内容合作，预算5万，下周可面谈……"
+        class="form-input resize-none"
+      ></textarea>
+      <p class="form-help">越具体越好，包括目的、关键事实、时间节点、你的诉求等</p>
+    </div>
+  </section>
+
+  <!-- 操作按钮 -->
+  <div class="action-bar">
+    <button
+      id="startBtn"
+      type="button"
+      class="start-btn"
+      aria-label="开始生成邮件"
+    >
+      <span class="btn-spinner" aria-hidden="true"></span>
+      <svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+      <span id="startBtnText">生成邮件</span>
+    </button>
+    <button
+      id="stopBtn"
+      type="button"
+      class="stop-btn hidden"
+    >停止</button>
+  </div>
+
+  <!-- 状态提示条 -->
+  <div id="statusBar" class="status-bar hidden" role="status" aria-live="polite"></div>
+
+  <!-- 结果展示区 -->
+  <section class="results-section" aria-label="生成结果">
+    <div class="results-header">
+      <h2 class="section-heading">
+        <span class="heading-bar heading-bar-emerald" aria-hidden="true"></span>
+        生成结果
+      </h2>
+      <button type="button" id="copyAllBtn" class="copy-all-btn hidden" aria-label="复制完整邮件">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        复制完整邮件
+      </button>
+    </div>
+
+    <!-- 空状态 -->
+    <div id="emptyState" class="empty-state">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      <p class="empty-title">填写配置后点击「生成邮件」</p>
+      <p class="empty-desc">生成的邮件主题与正文会展示在这里，支持单独复制或一键复制完整邮件</p>
+    </div>
+
+    <!-- 结果卡片容器 -->
+    <div id="resultArea" class="result-area hidden" aria-live="polite">
+      <article class="email-card streaming" id="emailCard">
+        <!-- 邮件主题行 -->
+        <div class="email-subject-row">
+          <div class="email-subject-label">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            主题
+          </div>
+          <div class="email-subject-text" id="subjectText">正在生成…</div>
+          <button type="button" id="copySubjectBtn" class="copy-one-btn" aria-label="复制邮件主题">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            复制
+          </button>
+        </div>
+
+        <!-- 分隔线 -->
+        <div class="email-divider" aria-hidden="true"></div>
+
+        <!-- 邮件正文 -->
+        <div class="email-body-row">
+          <div class="email-body-label">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            正文
+          </div>
+          <div class="email-body-text" id="bodyText">正在生成…</div>
+          <div class="email-body-actions">
+            <span class="email-count" id="bodyCount">0 字</span>
+            <button type="button" id="copyBodyBtn" class="copy-one-btn" aria-label="复制邮件正文">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              复制
+            </button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<!-- ============ SEO 内容：工具介绍 ============ -->
+<section class="seo-section">
+  <div class="container-x prose-block">
+    <h2 class="seo-heading">关于 AI 邮件生成器</h2>
+    <p>
+      AI邮件生成器是一款基于大语言模型的在线邮件撰写工具，专为职场人士、求职者、商务人员设计，
+      帮助快速生成专业得体的邮件。工具调用 DeepSeek 大模型能力，提供<strong>商务邮件、求职邮件、感谢邮件、
+      道歉邮件、催办邮件、邀请邮件</strong>六大类型，每种类型对应专属的提示词模板，精准匹配不同沟通场景。
+    </p>
+    <p>
+      工具采用纯前端架构，部署在 GitHub Pages 上。用户自带 DeepSeek API key，请求直接从浏览器发往 DeepSeek 官方接口，
+      <strong>不经过任何第三方服务器</strong>，最大程度保障沟通内容与商业信息的安全。支持流式输出、
+      邮件主题与正文分别展示与复制，配合正式、友好、紧急、委婉四种语气风格，灵活应对不同沟通对象与场景。
+    </p>
+
+    <!-- 使用方法 -->
+    <div id="guide" class="mt-12">
+      <h2 class="seo-heading">使用方法</h2>
+      <ol class="ordered-list">
+        <li>前往 <a href="https://platform.deepseek.com" target="_blank" rel="noopener" class="link-brand">platform.deepseek.com</a> 注册账号，在 API Keys 页面创建一个 API key（新用户有免费额度）。</li>
+        <li>将 API key 粘贴到上方输入框，工具会自动保存到浏览器本地，下次访问无需重复输入。</li>
+        <li>选择邮件类型：商务邮件、求职邮件、感谢邮件、道歉邮件、催办邮件或邀请邮件。</li>
+        <li>填写收件人（如张总、HR、客户王经理），选择语气风格（正式/友好/紧急/委婉）。</li>
+        <li>可选填邮件主题，留空则由 AI 自动生成合适的主题。</li>
+        <li>在核心内容中说明邮件要表达什么，包括目的、关键事实、时间节点、你的诉求等。</li>
+        <li>点击「生成邮件」，邮件主题与正文将以流式方式实时输出到结果区。</li>
+        <li>完成后可单独复制主题或正文，也可点击「复制完整邮件」一键复制全部内容。</li>
+      </ol>
+      <p class="seo-tip">提示：核心内容写得越具体，生成邮件越贴合需求。例如写明时间节点、关键数据和明确诉求，比只写「想约个会议」效果好得多。</p>
+    </div>
+
+    <!-- 常见问题 -->
+    <div id="faq" class="mt-12">
+      <h2 class="seo-heading">常见问题</h2>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>1. 这个 AI 邮件生成器是免费的吗？</h3>
+          <p>工具本身完全免费、开源。你需要自备 DeepSeek API key，新注册用户在 platform.deepseek.com 可获得一定免费额度，足够日常邮件撰写使用。</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>2. 我的 API key 和邮件内容安全吗？</h3>
+          <p>完全安全。API key 保存在你浏览器的 localStorage 中，邮件请求直接从你的浏览器发送到 DeepSeek 官方 API，不经过本工具的任何服务器。本站为纯静态页面，无后端。</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>3. 支持哪些类型的邮件？</h3>
+          <p>共支持 6 种类型：商务邮件（合作洽谈、正式商务沟通）、求职邮件（附简历的求职信）、感谢邮件（面试后或合作后的致谢）、道歉邮件（延期或失误的真诚致歉）、催办邮件（礼貌但明确地催促进度）、邀请邮件（活动或会议邀请）。每种类型对应专属提示词模板。</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>4. 生成的邮件包含哪些内容？</h3>
+          <p>生成的邮件包含「邮件主题」和「正文」两部分，分别展示在结果卡片中。主题和正文支持单独复制，也可点击「复制完整邮件」一键复制为可直接发送的完整邮件（主题+正文）。</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>5. 邮件主题可以自己指定吗？</h3>
+          <p>可以。邮件主题为可选项，如果你已有想法可直接填写，AI 会基于你提供的主题撰写正文；如果留空，AI 会根据核心内容自动生成一个简明得体的主题。</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>6. 报错「API key 无效」或 401 怎么办？</h3>
+          <p>请检查 API key 是否完整复制（以 sk- 开头），是否包含多余空格。若 key 正确仍报错，可能是账户余额不足或 key 已被禁用，请到 DeepSeek 控制台确认。402 表示余额不足，429 表示请求过于频繁，请稍后重试。</p>
+        </div>
+
+        <div class="faq-item">
+          <h3>7. 生成的邮件质量不高怎么办？</h3>
+          <p>可尝试以下方式提升质量：①核心内容写得更具体，列出真实的时间节点、关键数据、明确诉求；②尝试不同的语气风格匹配沟通对象；③针对复杂场景分多次生成，再人工润色拼接。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 底部版权 ============ -->
+<footer class="site-footer">
+  <div class="container-x footer-inner">
+    <div class="footer-brand">
+      <span class="logo-mark" aria-hidden="true">溯</span>
+      <div>
+        <p class="footer-name">溯泠 AI 工作室 · Sulynn AI</p>
+        <p class="footer-tagline">AI邮件生成器 — 免费 · 安全 · 流式生成</p>
+      </div>
+    </div>
+    <nav class="footer-nav" aria-label="底部导航">
+      <a href="https://eeyzs1.github.io/paper-rewriter/" target="_blank" rel="noopener">论文降重</a>
+      <a href="https://eeyzs1.github.io/ai-nav/" target="_blank" rel="noopener">AI导航</a>
+      <a href="https://eeyzs1.github.io/ai-copywriter/" target="_blank" rel="noopener">文案生成器</a>
+      <a href="https://eeyzs1.github.io/ai-resume/" target="_blank" rel="noopener">简历优化器</a>
+      <a href="https://eeyzs1.github.io/ai-weekly/" target="_blank" rel="noopener">周报生成器</a>
+      <a href="#tool">回到工具</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+    <p class="footer-copy">© 2026 溯泠 AI 工作室. 本工具仅供学习研究使用，请遵守相关法规与邮件沟通礼仪。</p>
+  </div>
+</footer>
+
+<!-- Toast 容器 -->
+<div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="false"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
